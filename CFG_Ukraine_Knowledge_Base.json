@@ -1,0 +1,431 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "created_date": "2025-12-14",
+    "source_documents": [
+      "Financial_Performance___May_2025_.pdf",
+      "Ukraine_Performance_report_2025_06.xlsx",
+      "Independent_Driver.xlsx",
+      "Independent_Variable.xlsx",
+      "Guide_for_AI_Model.DOCX",
+      "Data_Mapping.xlsx"
+    ],
+    "entity": "CFG Ukraine (Continental Farmers Group)",
+    "parent_company": "SALIC (Saudi Agricultural and Livestock Investment Company)",
+    "reporting_currency": "USD (with SAR conversion at 3.75)"
+  },
+
+  "value_driver_tree": {
+    "description": "Value-driver tree for crop-based farming economics",
+    "formulas": {
+      "volume": "Crop Area (ha) × Yield (t/ha)",
+      "revenue": "Volume × Net Sales Price",
+      "cost_of_production": "Volume × Production Cost per ton",
+      "gross_margin": "Revenue - Cost of Production",
+      "production_cost_per_ton": "Direct Costs ($/ha) ÷ Yield (t/ha)",
+      "ebitda": "Gross Margin - Operating Expenses + Depreciation",
+      "gm_per_ha": "Gross Margin / Total Area",
+      "gm_percent": "(Gross Margin / Revenue) × 100"
+    },
+    "variance_decomposition": {
+      "area_effect": "(Actual Area - Budget Area) × Budget Yield × Budget Price",
+      "yield_effect": "Actual Area × (Actual Yield - Budget Yield) × Budget Price",
+      "price_effect": "Actual Volume × (Actual Price - Budget Price)",
+      "cost_effect": "Actual Volume × (Budget Cost/t - Actual Cost/t)",
+      "fx_effect": "Revenue USD × (Actual FX - Budget FX)"
+    },
+    "drivers": {
+      "independent_external": [
+        "Agronomy & Weather (affects Yield)",
+        "Commodity Prices (affects Net Sales Price & Direct Costs)",
+        "FX Rates & Macro (affects pricing and costs)",
+        "Soil & Weather Conditions (affects Yield)"
+      ],
+      "calculated_intermediate": [
+        "Yield (t/ha)",
+        "Direct Costs ($/ha)",
+        "Production Cost per ton",
+        "Net Sales Price",
+        "Volume (tons)"
+      ],
+      "financial_outputs": [
+        "Revenue",
+        "Cost of Production",
+        "Gross Margin",
+        "EBITDA",
+        "Net Income"
+      ]
+    }
+  },
+
+  "fy2025_financials": {
+    "reporting_period": "FY2025",
+    "currency": "USD thousands",
+    
+    "ytd_june_2025": {
+      "revenue": 252338,
+      "cost_of_sales": -228723,
+      "gross_profit": 53110,
+      "gain_loss_fv_ba_ap": 29495,
+      "general_admin_expenses": -8590,
+      "selling_distribution_expenses": -4617,
+      "other_income_expense_net": 20,
+      "operating_profit": 39922,
+      "finance_external": -1593,
+      "finance_intercompany": -752,
+      "finance_lease": -12143,
+      "forex_on_loans": -297,
+      "profit_before_tax": 25137,
+      "current_tax": -747,
+      "net_profit": 24390,
+      "ebitda": 56236
+    },
+    
+    "budget_ytd_june_2025": {
+      "revenue": 239361,
+      "cost_of_sales": -235701,
+      "gross_profit": 4749,
+      "operating_profit": -10963,
+      "net_profit": -25547,
+      "ebitda": 4462
+    },
+    
+    "full_year_forecast_2025": {
+      "revenue": 783607,
+      "cost_of_sales": -754795,
+      "gross_profit": 115984,
+      "gain_loss_fv_ba_ap": 87173,
+      "general_admin_expenses": -23348,
+      "selling_distribution_expenses": -12529,
+      "other_income_expense_net": -3280,
+      "operating_profit": 76827,
+      "finance_external": -3287,
+      "finance_intercompany": -1616,
+      "finance_lease": -24320,
+      "profit_before_tax": 47605,
+      "current_tax": -1753,
+      "net_profit": 45852,
+      "ebitda": 110554
+    },
+    
+    "full_year_budget_2025": {
+      "revenue": 752035,
+      "cost_of_sales": -741804,
+      "gross_profit": 103682,
+      "gain_loss_fv_ba_ap": 93451,
+      "general_admin_expenses": -23327,
+      "selling_distribution_expenses": -9696,
+      "other_income_expense_net": -394,
+      "operating_profit": 70265,
+      "finance_external": -8654,
+      "finance_intercompany": -1673,
+      "finance_lease": -21341,
+      "profit_before_tax": 38597,
+      "current_tax": -691,
+      "net_profit": 37906,
+      "ebitda": 102059
+    },
+    
+    "sar_conversion": {
+      "exchange_rate": 3.75,
+      "forecast_revenue_sar": 2939026,
+      "forecast_ebitda_sar": 414578,
+      "forecast_net_income_sar": 171945,
+      "budget_revenue_sar": 2820131,
+      "budget_ebitda_sar": 382721,
+      "budget_net_income_sar": 142148
+    },
+    
+    "salic_consolidated_may_2025": {
+      "ukraine_revenue_sar": 846000000,
+      "ukraine_net_income_sar": 65000000,
+      "total_salic_revenue_sar": 1243000000,
+      "total_salic_ebitda_sar": 560000000,
+      "total_salic_net_income_sar": 398000000
+    }
+  },
+
+  "crop_data_fy2025": {
+    "total_area_ha": 180530,
+    "crop_structure": {
+      "spring_crops_percent": 53,
+      "winter_crops_percent": 47,
+      "spring_crops_ha": 95694,
+      "winter_crops_ha": 84836
+    },
+    
+    "crops": {
+      "winter_wheat": {
+        "area_ha": 39533,
+        "yield_t_ha_2024_actual": 7.18,
+        "yield_t_ha_2025_plan": 6.46,
+        "condition_good_2024": 63,
+        "condition_good_2025_plan": 61,
+        "net_income_per_ha_forecast": 1273,
+        "net_income_per_ha_budget": 1258,
+        "total_expenses_per_ha_forecast": 1006,
+        "total_expenses_per_ha_budget": 1027,
+        "ebitda_per_ha_forecast": 267,
+        "ebitda_per_ha_budget": 232
+      },
+      "winter_barley": {
+        "area_ha": 12517,
+        "yield_t_ha_2024_actual": 6.54,
+        "yield_t_ha_2025_plan": 6.14,
+        "condition_good_2024": 86,
+        "condition_good_2025_plan": 91,
+        "net_income_per_ha_forecast": 1071,
+        "net_income_per_ha_budget": 1063,
+        "total_expenses_per_ha_forecast": 911,
+        "total_expenses_per_ha_budget": 910,
+        "ebitda_per_ha_forecast": 160,
+        "ebitda_per_ha_budget": 153
+      },
+      "winter_osr": {
+        "area_ha": 32786,
+        "yield_t_ha_2024_actual": 3.45,
+        "yield_t_ha_2025_plan": 3.33,
+        "condition_good_2024": 97,
+        "condition_good_2025_plan": 85,
+        "net_income_per_ha_forecast": 1383,
+        "net_income_per_ha_budget": 1365,
+        "total_expenses_per_ha_forecast": 1095,
+        "total_expenses_per_ha_budget": 1098,
+        "ebitda_per_ha_forecast": 288,
+        "ebitda_per_ha_budget": 266
+      },
+      "maize": {
+        "area_ha": 25913,
+        "net_income_per_ha_forecast": 1776,
+        "net_income_per_ha_budget": 1744,
+        "total_expenses_per_ha_forecast": 1604,
+        "total_expenses_per_ha_budget": 1613,
+        "ebitda_per_ha_forecast": 171,
+        "ebitda_per_ha_budget": 131
+      },
+      "soybean": {
+        "area_ha": 48519,
+        "net_income_per_ha_forecast": 1398,
+        "net_income_per_ha_budget": 1382,
+        "total_expenses_per_ha_forecast": 898,
+        "total_expenses_per_ha_budget": 892,
+        "ebitda_per_ha_forecast": 500,
+        "ebitda_per_ha_budget": 490
+      },
+      "sunflower": {
+        "area_ha": 16415,
+        "net_income_per_ha_forecast": 1388,
+        "net_income_per_ha_budget": 1378,
+        "total_expenses_per_ha_forecast": 992,
+        "total_expenses_per_ha_budget": 1007,
+        "ebitda_per_ha_forecast": 397,
+        "ebitda_per_ha_budget": 371
+      },
+      "sugar_beet": {
+        "area_ha": 2518,
+        "net_income_per_ha_forecast": 2394,
+        "net_income_per_ha_budget": 2381,
+        "total_expenses_per_ha_forecast": 1752,
+        "total_expenses_per_ha_budget": 1748,
+        "ebitda_per_ha_forecast": 642,
+        "ebitda_per_ha_budget": 633
+      },
+      "potato": {
+        "area_ha": 2130,
+        "processing_ebitda_per_ha_forecast": 2107,
+        "processing_ebitda_per_ha_budget": 1746,
+        "seed_ebitda_per_ha_forecast": 499,
+        "seed_ebitda_per_ha_budget": 18,
+        "table_ebitda_per_ha_forecast": 2152,
+        "table_ebitda_per_ha_budget": 1756
+      }
+    },
+    
+    "crop_ranking_by_ebitda_per_ha": [
+      {"crop": "sugar_beet", "ebitda_per_ha": 642},
+      {"crop": "soybean", "ebitda_per_ha": 500},
+      {"crop": "sunflower", "ebitda_per_ha": 397},
+      {"crop": "winter_osr", "ebitda_per_ha": 288},
+      {"crop": "winter_wheat", "ebitda_per_ha": 267},
+      {"crop": "maize", "ebitda_per_ha": 171},
+      {"crop": "winter_barley", "ebitda_per_ha": 160}
+    ]
+  },
+
+  "variance_analysis": {
+    "ytd_june_2025_vs_budget": {
+      "revenue_variance_usd": 12977,
+      "revenue_variance_pct": 5.42,
+      "gross_profit_variance_usd": 48360,
+      "gross_profit_variance_pct": 1018.28,
+      "net_profit_variance_usd": 49937,
+      "net_profit_variance_pct": 195.47,
+      "ebitda_variance_usd": 51774,
+      "ebitda_variance_pct": 1160.33
+    },
+    "full_year_forecast_vs_budget": {
+      "revenue_variance_usd": 31572,
+      "revenue_variance_pct": 4.20,
+      "gross_profit_variance_usd": 12302,
+      "gross_profit_variance_pct": 11.87,
+      "net_profit_variance_usd": 7946,
+      "net_profit_variance_pct": 20.96,
+      "ebitda_variance_usd": 8494,
+      "ebitda_variance_pct": 8.32
+    },
+    "key_drivers": [
+      "Higher commodity prices (positive)",
+      "Front-loaded sales phasing (positive)", 
+      "Consistent sales volumes (positive)",
+      "Favorable FX movements (positive)",
+      "Lower operating expenses (positive)"
+    ]
+  },
+
+  "sensitivity_analysis": {
+    "yield_sensitivity": {
+      "driver": "Crop Yields",
+      "baseline": "Current forecast yields",
+      "impact_per_10pct_change": 30000000,
+      "unit": "USD"
+    },
+    "price_sensitivities": {
+      "wheat": {
+        "volume_tons": 268396,
+        "current_price_usd_t": 249,
+        "impact_per_10pct": 6700000
+      },
+      "osr": {
+        "volume_tons": 101565,
+        "current_price_usd_t": 568,
+        "impact_per_10pct": 5800000
+      },
+      "maize": {
+        "volume_tons": 273665,
+        "current_price_usd_t": 236,
+        "impact_per_10pct": 6500000
+      },
+      "soybean": {
+        "volume_tons": 161445,
+        "current_price_usd_t": 478,
+        "impact_per_10pct": 7700000
+      },
+      "sunflower": {
+        "volume_tons": 56059,
+        "current_price_usd_t": 519,
+        "impact_per_10pct": 2900000
+      }
+    },
+    "fx_sensitivity": {
+      "driver": "USD/UAH Exchange Rate",
+      "current_rate": 42.05,
+      "forecast_q3_2026": 41.48,
+      "impact_per_10pct": "8% of revenue"
+    }
+  },
+
+  "infrastructure": {
+    "land_cultivation": {
+      "total_ha": 195000,
+      "cropped_ha": 180530
+    },
+    "storage_capacity": {
+      "grain_elevators_tons": 603000,
+      "drying_storage_tons": 31000,
+      "potato_storage_tons": 106200
+    },
+    "seed_production": {
+      "capacity_tons_per_day": 420,
+      "purity_percent": 99.8
+    }
+  },
+
+  "external_drivers": {
+    "fx_rates": {
+      "usd_uah_current": 42.05,
+      "usd_uah_forecast_q3_2026": 41.48,
+      "usd_sar": 3.75
+    },
+    "macro_indicators": {
+      "ukraine_gdp_growth_2025": 2.0,
+      "ukraine_gdp_growth_2026": 4.5,
+      "ukraine_cpi_2025": 12.6,
+      "ukraine_cpi_2026_forecast": 7.6,
+      "policy_interest_rate": 15.5,
+      "unemployment_rate": 11.5
+    },
+    "commodity_prices": {
+      "wheat_futures_usd_bu": 526.99,
+      "corn_futures_usd_bu": 459.79,
+      "soybean_futures_usd_bu": 1160.79,
+      "source": "Trading Economics Q4 2025 forecast"
+    }
+  },
+
+  "historical_performance": {
+    "net_income_usd_m": {
+      "2019": 5.1,
+      "2020": -37.1,
+      "2021": 124.1,
+      "2022": 36.6,
+      "2023": 11.6,
+      "2024": 113.2,
+      "2025_forecast": 45.9
+    },
+    "ebitda_usd_m": {
+      "2019": 17.6,
+      "2020": 91.0,
+      "2021": 183.7,
+      "2022": 94.0,
+      "2023": 68.2,
+      "2024": 174.6,
+      "2025_forecast": 110.6
+    }
+  },
+
+  "key_performance_indicators": {
+    "gross_margin_percent_target": 15,
+    "ebitda_margin_target": 14,
+    "gm_per_ha_target_usd": 200,
+    "current_metrics": {
+      "gross_margin_percent": 14.8,
+      "ebitda_margin": 14.1,
+      "gm_per_ha": 312
+    }
+  },
+
+  "analytics_capabilities": {
+    "descriptive": {
+      "questions": [
+        "What is CFG Ukraine's financial performance for FY2025?",
+        "Show revenue trend over the past 5 years",
+        "What are the crop yields for winter wheat?"
+      ],
+      "data_sources": ["PL-101", "GM t", "Direct+OH_Exp"]
+    },
+    "diagnostic": {
+      "questions": [
+        "Why did net income beat budget?",
+        "What drove the revenue variance?",
+        "Why is EBITDA higher than expected?"
+      ],
+      "data_sources": ["Variances", "Revenue variance", "Sensitivity"]
+    },
+    "predictive": {
+      "questions": [
+        "What if wheat prices drop by 15%?",
+        "What is the impact of yield decrease?",
+        "Forecast EBITDA under different scenarios"
+      ],
+      "data_sources": ["Sensitivity", "Independent_Driver"]
+    },
+    "prescriptive": {
+      "questions": [
+        "How should we optimize crop mix?",
+        "What actions to improve profitability?",
+        "Should we hedge against price risk?"
+      ],
+      "data_sources": ["crop_ranking_by_ebitda_per_ha", "sensitivity_analysis"]
+    }
+  }
+}
